@@ -1,0 +1,9 @@
+import React from 'react'
+import {Navigate} from 'react-router-dom'
+import {useAuth} from '../AuthContext'
+export default function ProtectedRoute({role,children}) {
+  const auth=useAuth()
+  if (!auth.token) return <Navigate to="/" replace/>
+  if (role && role!==auth.role) return <Navigate to="/my-parcels" replace/>
+  return children
+}
